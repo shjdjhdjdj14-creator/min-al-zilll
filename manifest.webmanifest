@@ -1,0 +1,18 @@
+{
+  "name": "من الظل إلى السيادة",
+  "short_name": "السيادة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10120f",
+  "theme_color": "#11130f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11130f">
+<meta name="description" content="من الظل إلى السيادة: دليل عربي للتمارين والتغذية والانضباط اليومي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>من الظل إلى السيادة</title>
+<style>
+:root{--bg:#10120f;--panel:#1a1d18;--panel2:#22261f;--gold:#d5b56b;--gold2:#f0d99e;--text:#f3f0e8;--muted:#a8aa9f;--line:#34382f;--green:#91ad7a;--red:#d98b7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{padding:25px 18px 18px;background:linear-gradient(145deg,#24271f,#11130f 70%);border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-size:12px;letter-spacing:1px}.hero h1{font-size:25px;margin:7px 0 2px}.hero p{color:var(--muted);margin:0;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#171a15;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:11px;padding:5px 1px;cursor:pointer}.nav button.active{color:var(--gold)}
+.nav .ico{display:block;font-size:19px}
+.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 7px;color:var(--gold2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center}.stat strong{display:block;color:var(--gold);font-size:20px}
+button,.btn{border:1px solid #74613b;background:#3a3222;color:var(--gold2);border-radius:11px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary{background:var(--gold);color:#17160f;border:0;font-weight:bold}
+button.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+input[type=checkbox]{accent-color:var(--gold);width:19px;height:19px;margin-top:4px}
+.task label{flex:1}.task small{display:block;color:var(--muted)}
+.progress{height:8px;border-radius:20px;background:#34382f;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+.pill{font-size:11px;color:var(--gold);border:1px solid #625333;border-radius:20px;padding:3px 8px}
+ul{padding-right:20px;margin:7px 0}.meal{margin:10px 0;padding:12px;background:var(--panel2);border-radius:12px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#11130f;color:var(--text);font:inherit;margin:5px 0 12px}
+label.field{font-size:13px;color:var(--muted)}
+.notice{border-right:3px solid var(--gold);padding:9px 12px;background:#26251d;border-radius:8px;font-size:12px;color:#e4ddc9;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">دليل بناء العادات والصحة</div><div class="hero"><h1>من الظل إلى السيادة</h1><p>قوة الجسد. انضباط العقل. ثبات الإيمان.</p></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="row"><h2>لوحة يومك</h2><span class="pill" id="today"></span></div>
+ <div class="stats"><div class="stat"><strong id="doneCount">0</strong><span class="muted">مهام منجزة</span></div><div class="stat"><strong id="taskCount">7</strong><span class="muted">مهام اليوم</span></div><div class="stat"><strong id="percent">0%</strong><span class="muted">إنجازك</span></div></div>
+ <div class="card"><div class="row"><h3>تقدم اليوم</h3><span class="muted" id="progressText">0 من 7</span></div><div class="progress"><span id="progressBar"></span></div>
+ <div id="dailyTasks"></div></div>
+ <div class="card"><h3>رسالة اليوم</h3><p>القوة ليست اندفاعاً ليوم واحد؛ إنها عادات صغيرة تلتزم بها باستمرار.</p><span class="muted">ابدأ بما تستطيع، ثم زد تدريجياً.</span></div>
+</section>
+
+<section id="workouts" class="page">
+ <h2>مدرب التمارين</h2><p class="muted">اختر تمريناً واقرأ طريقة أدائه قبل البدء. لا تتدرب عبر الألم.</p>
+ <div class="notice">ابدأ بإحماء 5–10 دقائق. إذا شعرت بدوخة أو ألم حاد، أوقف التمرين. الفيديوهات تفتح نتائج بحث تعليمية على يوتيوب، فاختر شرحاً موثوقاً.</div>
+ <div class="card">
+ <div class="row"><h3>تمارين منزلية أساسية</h3><span class="pill">مبتدئ</span></div>
+ <div class="exercise"><h3>1. تمرين الضغط</h3><p>ضع يديك أوسع قليلاً من الكتفين، واجعل جسمك خطاً مستقيماً. انزل بتحكم حتى يقترب صدرك من الأرض، ثم ادفع للأعلى. إذا كان صعباً ابدأ بضغط الحائط أو الركبتين.</p><p class="muted">ابدأ: مجموعتان × 5–10 تكرارات حسب قدرتك.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=شرح+تمرين+الضغط+بالطريقة+الصحيحة+للمبتدئين">شاهد شرح الحركة</a></div>
+ <div class="exercise"><h3>2. القرفصاء</h3><p>قف والقدمان بعرض الكتفين تقريباً. ادفع الوركين للخلف واثنِ الركبتين مع بقاء القدمين ثابتتين، ثم عد للوقوف. لا تدع الركبتين تنهاران للداخل.</p><p class="muted">ابدأ: مجموعتان × 8–12 تكراراً.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=شرح+تمرين+السكوات+بالطريقة+الصحيحة">شاهد شرح الحركة</a></div>
+ <div class="exercise"><h3>3. سحب حقيبة للظهر</h3><p>استخدم حقيبة خفيفة ومغلقة. اثنِ الوركين قليلاً مع ظهر محايد، واسحب الحقيبة باتجاه أسفل صدرك، ثم أنزلها ببطء. لا تستخدم حملاً ثقيلاً.</p><p class="muted">ابدأ: مجموعتان × 8–12 تكراراً.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=شرح+تمرين+سحب+الدمبل+للظهر+بيد+واحدة">شاهد شرح الحركة</a></div>
+ <div class="exercise"><h3>4. رفع الحوض</h3><p>استلقِ على ظهرك واثنِ الركبتين وضع القدمين على الأرض. شد عضلات البطن وارفع الحوض حتى يصبح الجذع والفخذان تقريباً على خط واحد، ثم انزل ببطء.</p><p class="muted">ابدأ: مجموعتان × 10–12 تكراراً.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=شرح+تمرين+glute+bridge+للمبتدئين">شاهد شرح الحركة</a></div>
+ <div class="exercise"><h3>5. البلانك</h3><p>استند على الساعدين وأطراف القدمين، واجعل الرأس والظهر والحوض على خط واحد. شد البطن وتنفس بشكل طبيعي، ولا تترك أسفل الظهر يهبط.</p><p class="muted">ابدأ: مجموعتان × 10–20 ثانية.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=شرح+تمرين+البلانك+بالطريقة+الصحيحة">شاهد شرح الحركة</a></div>
+ </div>
+ <div class="card"><h3>قاعدة التدريب</h3><ul><li>اترك وقتاً للتعافي بين جلسات العضلات نفسها.</li><li>زد التكرارات أو المقاومة تدريجياً فقط عندما تصبح الحركة سهلة وصحيحة.</li><li>لا تحاول اختبار أقصى وزن وحدك.</li><li>إذا كنت تمارس كرة القدم بقوة، خفف تمارين الأرجل في ذلك اليوم.</li></ul></div>
+</section>
+
+<section id="food" class="page">
+ <h2>مدرب التغذية</h2><p class="muted">وجبات بسيطة قابلة للتبديل بمكونات متوفرة.</p>
+ <div class="notice">الكميات الدقيقة تحتاج إلى العمر والوزن والطول والنشاط والهدف. لا يقدم هذا الإصدار رقماً طبياً للسعرات أو التستوستيرون، خصوصاً لمن هم دون 18 عاماً.</div>
+ <div class="card"><h3>أمثلة يوم غذائي</h3>
+ <div class="meal"><b>الإفطار</b><p>بيضتان + خبز + كوب حليب + ثمرة فاكهة.</p><span class="muted">بديل اقتصادي: فول أو فاصوليا مع خبز ولبن.</span></div>
+ <div class="meal"><b>وجبة خفيفة</b><p>موزة مع زبادي، أو حفنة صغيرة من الفول السوداني، أو حليب مع تمر.</p></div>
+ <div class="meal"><b>الغداء</b><p>أرز أو بطاطس + دجاج أو سمك أو عدس + خضروات.</p></div>
+ <div class="meal"><b>بعد التمرين</b><p>حليب وموز وشوفان، أو وجبة عادية تحتوي على البروتين والكربوهيدرات.</p></div>
+ <div class="meal"><b>العشاء</b><p>بيض أو تونة أو فول + خبز + خضروات أو زبادي.</p></div>
+ </div>
+ <div class="card"><h3>مصادر البروتين</h3><ul><li>البيض والحليب واللبن.</li><li>الدجاج والسمك واللحوم.</li><li>الفول والعدس والفاصوليا.</li><li>الفول السوداني والمكسرات.</li></ul><p class="muted">لا يوجد طعام واحد يرفع التستوستيرون بصورة سحرية. الغذاء الكافي والمتنوع هو الأساس.</p></div>
+</section>
+
+<section id="routine" class="page">
+ <h2>النظام اليومي</h2>
+ <div class="card"><h3>روتين قابل للتعديل</h3>
+ <div class="task"><span class="pill">الفجر</span><div>الصلاة والأذكار وقراءة القرآن<small>اضبط الوقت حسب الأذان في مدينتك.</small></div></div>
+ <div class="task"><span class="pill">الصباح</span><div>إفطار متوازن وضوء النهار<small>ابدأ يومك دون تصفح طويل للهاتف.</small></div></div>
+ <div class="task"><span class="pill">الظهر</span><div>الغداء والدراسة أو العمل<small>خذ فترات حركة قصيرة خلال الجلوس.</small></div></div>
+ <div class="task"><span class="pill">العصر</span><div>تمرين أو كرة قدم وفق جدولك<small>لا تجمع التدريب الشاق يومياً بلا راحة.</small></div></div>
+ <div class="task"><span class="pill">المساء</span><div>العشاء ووقت هادئ وعبادة<small>خفف الكافيين والشاشات قبل النوم.</small></div></div>
+ <div class="task"><span class="pill">النوم</span><div>موعد ثابت ونوم كافٍ<small>المراهقون يحتاجون عادةً 8–10 ساعات.</small></div></div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>ملفي الشخصي</h2>
+ <div class="card"><h3>بيانات تساعد على تخصيص الخطة</h3>
+ <label class="field">العمر بالسنوات</label><input id="age" type="number" min="10" max="100" placeholder="مثال: 17">
+ <label class="field">الطول بالسنتيمتر</label><input id="height" type="number" min="100" max="230" placeholder="مثال: 170">
+ <label class="field">الوزن بالكيلوغرام</label><input id="weight" type="number" min="25" max="300" placeholder="مثال: 55">
+ <label class="field">مستوى النشاط</label><select id="activity"><option value="">اختر</option><option>قليل الحركة</option><option>نشاط متوسط</option><option>نشاط مرتفع / كرة قدم</option></select>
+ <label class="field">الهدف</label><select id="goal"><option value="">اختر</option><option>تحسين اللياقة</option><option>زيادة القوة والعضلات</option><option>المحافظة على الصحة</option></select>
+ <button class="primary" onclick="saveProfile()">حفظ البيانات على هذا الجهاز</button><p class="muted" id="profileMsg">لن تُرسل هذه البيانات إلى خادم في هذه النسخة.</p></div>
+ <div class="card"><h3>معلومة صحية مهمة</h3><p>لا يمكن تشخيص نقص التستوستيرون من الشكل أو التعب وحدهما. عند وجود أعراض مستمرة، يكون التقييم لدى الطبيب، وقد يتطلب تحاليل صباحية متكررة يحددها الطبيب.</p></div>
+</section>
+<footer>من الظل إلى السيادة • نسخة أولية تجريبية</footer>
+</main>
+<nav class="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+<button data-page="workouts"><span class="ico">◈</span>التمارين</button>
+<button data-page="food"><span class="ico">◉</span>التغذية</button>
+<button data-page="routine"><span class="ico">☼</span>يومي</button>
+<button data-page="profile"><span class="ico">◎</span>ملفي</button>
+</nav>
+<script>
+const tasks=['صلاة الفجر والأذكار','تناول إفطار متوازن','شرب الماء بانتظام','تناول وجبة غداء متوازنة','الحركة أو التمرين حسب الخطة','تناول عشاء مناسب','الاستعداد للنوم في الموعد'];
+const key='zill_tasks_'+new Date().toISOString().slice(0,10);
+let checked=JSON.parse(localStorage.getItem(key)||'[]');
+function renderTasks(){const el=document.getElementById('dailyTasks');el.innerHTML='';tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='task';d.innerHTML=`<input type="checkbox" id="t${i}" ${checked.includes(i)?'checked':''}><label for="t${i}">${t}<small>${i===4?'اختر النشاط وفق يوم التدريب والتعافي.':''}</small></label>`;d.querySelector('input').addEventListener('change',e=>{checked=e.target.checked?[...checked,i]:checked.filter(x=>x!==i);localStorage.setItem(key,JSON.stringify(checked));updateStats()});el.appendChild(d)});updateStats()}
+function updateStats(){let n=checked.length;document.getElementById('doneCount').textContent=n;document.getElementById('taskCount').textContent=tasks.length;document.getElementById('percent').textContent=Math.round(n/tasks.length*100)+'%';document.getElementById('progressText').textContent=n+' من '+tasks.length;document.getElementById('progressBar').style.width=(n/tasks.length*100)+'%'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');window.scrollTo(0,0)}));
+function saveProfile(){let p={age:age.value,height:height.value,weight:weight.value,activity:activity.value,goal:goal.value};localStorage.setItem('zill_profile',JSON.stringify(p));profileMsg.textContent='تم حفظ بياناتك على هذا الجهاز فقط.'}
+function loadProfile(){let p=JSON.parse(localStorage.getItem('zill_profile')||'{}');['age','height','weight','activity','goal'].forEach(k=>{if(p[k])document.getElementById(k).value=p[k]})}
+document.getElementById('today').textContent=new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date());renderTasks();loadProfile();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
